@@ -1,0 +1,235 @@
+/* ============================================================
+   Waybar — Catppuccin Mocha  (OLED-friendly dark theme)
+   ThinkPad X1 Carbon G10
+   ============================================================ */
+
+/* ── Palette ─────────────────────────────────────────────────
+   base:    #1e1e2e   mantle: #181825   crust:  #11111b
+   surface0:#313244   surface1:#45475a  surface2:#585b70
+   overlay0:#6c7086   overlay1:#7f849c  overlay2:#9399b2
+   subtext0:#a6adc8   subtext1:#bac2de  text:   #cdd6f4
+   rosewater:#f5e0dc  flamingo:#f2cdcd  pink:   #f5c2e7
+   mauve:  #cba6f7    red:    #f38ba8   maroon: #eba0ac
+   peach:  #fab387    yellow: #f9e2af   green:  #a6e3a1
+   teal:   #94e2d5    sky:    #89dceb   sapphire:#74c7ec
+   blue:   #89b4fa    lavender:#b4befe
+   ============================================================ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background:   rgba(17, 17, 27, 0.92);   /* crust 92% */
+    color:        #cdd6f4;
+    border-radius: 12px;
+    border: 1px solid rgba(137, 180, 250, 0.15);
+}
+
+/* ── Bar sections ────────────────────────────────────────────── */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+}
+
+/* ── Generic module pill ─────────────────────────────────────── */
+#workspaces,
+#window,
+#clock,
+#tray,
+#pulseaudio,
+#bluetooth,
+#network,
+#battery,
+#backlight,
+#cpu,
+#memory,
+#temperature,
+#custom-oled-status,
+#custom-power {
+    padding:      2px 12px;
+    margin:       3px 2px;
+    border-radius: 8px;
+    background:   rgba(30, 30, 46, 0.85);
+    color:        #cdd6f4;
+    transition:   background 0.2s, color 0.2s;
+}
+
+/* ── Workspaces ────────────────────────────────────────────── */
+#workspaces {
+    background: transparent;
+    padding: 2px 4px;
+}
+
+#workspaces button {
+    padding:      2px 8px;
+    margin:       0 2px;
+    border-radius: 6px;
+    color:        #585b70;
+    background:   rgba(30, 30, 46, 0.7);
+    font-size:    14px;
+    transition:   all 0.15s;
+}
+
+#workspaces button:hover {
+    background:   rgba(89, 180, 250, 0.15);
+    color:        #89b4fa;
+}
+
+#workspaces button.active {
+    background:   rgba(89, 180, 250, 0.20);
+    color:        #89b4fa;
+    font-weight:  bold;
+}
+
+#workspaces button.urgent {
+    background:   rgba(243, 139, 168, 0.25);
+    color:        #f38ba8;
+}
+
+/* ── Window title ──────────────────────────────────────────── */
+#window {
+    color:        #a6adc8;
+    font-style:   italic;
+}
+
+/* ── Clock ─────────────────────────────────────────────────── */
+#clock {
+    color:        #cba6f7;
+    font-weight:  bold;
+    background:   rgba(203, 166, 247, 0.12);
+    border:       1px solid rgba(203, 166, 247, 0.25);
+}
+
+/* ── Tray ───────────────────────────────────────────────────── */
+#tray {
+    padding: 2px 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: rgba(243, 139, 168, 0.20);
+    border-radius: 8px;
+}
+
+/* ── Audio ──────────────────────────────────────────────────── */
+#pulseaudio {
+    color: #89dceb;
+}
+
+#pulseaudio.muted {
+    color:      #585b70;
+    background: rgba(49, 50, 68, 0.6);
+}
+
+/* ── Bluetooth ──────────────────────────────────────────────── */
+#bluetooth {
+    color: #74c7ec;
+}
+
+#bluetooth.disabled {
+    color: #585b70;
+}
+
+/* ── Network ────────────────────────────────────────────────── */
+#network {
+    color: #a6e3a1;
+}
+
+#network.disconnected {
+    color:      #f38ba8;
+    background: rgba(243, 139, 168, 0.12);
+}
+
+/* ── Battery ────────────────────────────────────────────────── */
+#battery {
+    color: #a6e3a1;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #94e2d5;
+}
+
+#battery.warning:not(.charging) {
+    color:      #f9e2af;
+    background: rgba(249, 226, 175, 0.12);
+}
+
+#battery.critical:not(.charging) {
+    color:      #f38ba8;
+    background: rgba(243, 139, 168, 0.20);
+    animation:  blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { opacity: 0.4; }
+}
+
+/* ── Backlight ──────────────────────────────────────────────── */
+#backlight {
+    color: #f9e2af;
+}
+
+/* ── CPU ─────────────────────────────────────────────────────── */
+#cpu {
+    color: #89b4fa;
+}
+
+/* ── Memory ─────────────────────────────────────────────────── */
+#memory {
+    color: #cba6f7;
+}
+
+/* ── Temperature ────────────────────────────────────────────── */
+#temperature {
+    color: #94e2d5;
+}
+
+#temperature.critical {
+    color:      #f38ba8;
+    background: rgba(243, 139, 168, 0.20);
+    animation:  blink 1s linear infinite alternate;
+}
+
+/* ── OLED status indicator ──────────────────────────────────── */
+#custom-oled-status {
+    color:   #a6e3a1;
+    padding: 2px 8px;
+}
+
+/* ── Power button ────────────────────────────────────────────── */
+#custom-power {
+    color:      #f38ba8;
+    background: rgba(243, 139, 168, 0.12);
+    padding:    2px 14px;
+    font-size:  16px;
+    border:     1px solid rgba(243, 139, 168, 0.25);
+}
+
+#custom-power:hover {
+    background: rgba(243, 139, 168, 0.30);
+    color:      #f5c2e7;
+}
+
+/* ── Tooltip ────────────────────────────────────────────────── */
+tooltip {
+    background:   rgba(17, 17, 27, 0.95);
+    color:        #cdd6f4;
+    border-radius: 8px;
+    border:       1px solid rgba(137, 180, 250, 0.20);
+    padding:      6px 12px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+}

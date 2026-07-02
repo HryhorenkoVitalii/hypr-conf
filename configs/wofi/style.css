@@ -1,0 +1,89 @@
+/* ============================================================
+   Wofi — Catppuccin Mocha  (matches Waybar theme)
+   ============================================================ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size:   14px;
+}
+
+window {
+    margin:       0;
+    border:       1px solid rgba(137, 180, 250, 0.20);
+    border-radius: 14px;
+    background:   rgba(17, 17, 27, 0.96);    /* crust */
+    color:        #cdd6f4;
+}
+
+/* ── Search bar ─────────────────────────────────────────────── */
+#input {
+    margin:           10px 12px 6px;
+    padding:          10px 16px;
+    border:           1px solid rgba(137, 180, 250, 0.25);
+    border-radius:    10px;
+    background:       rgba(30, 30, 46, 0.90);   /* base */
+    color:            #cdd6f4;
+    outline:          none;
+    caret-color:      #89b4fa;
+    font-size:        14px;
+}
+
+#input:focus {
+    border-color: rgba(137, 180, 250, 0.55);
+    background:   rgba(49, 50, 68, 0.95);
+}
+
+/* ── Scrolled list ──────────────────────────────────────────── */
+#scroll {
+    margin:  4px 6px 10px;
+}
+
+/* ── Single row ─────────────────────────────────────────────── */
+#entry {
+    padding:       8px 14px;
+    margin:        1px 4px;
+    border-radius: 8px;
+    background:    transparent;
+    color:         #cdd6f4;
+    transition:    background 0.15s;
+}
+
+#entry:hover,
+#entry:selected {
+    background: rgba(89, 180, 250, 0.15);
+    color:      #cdd6f4;
+}
+
+#entry:selected {
+    background: rgba(89, 180, 250, 0.22);
+    border:     1px solid rgba(89, 180, 250, 0.35);
+}
+
+/* ── App name label ─────────────────────────────────────────── */
+#entry > box > label {
+    color:     #cdd6f4;
+    margin:    0 10px;
+}
+
+/* ── App description (sub-label) ───────────────────────────── */
+#entry > box > label:last-child {
+    color:     #6c7086;
+    font-size: 12px;
+}
+
+/* ── App icon ───────────────────────────────────────────────── */
+#entry > box > image {
+    margin-right: 4px;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+scrollbar {
+    background: transparent;
+}
+
+scrollbar slider {
+    background:   rgba(89, 180, 250, 0.25);
+    border-radius: 4px;
+    min-width:    4px;
+    min-height:   4px;
+}

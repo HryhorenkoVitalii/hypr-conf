@@ -1,0 +1,187 @@
+{
+    // ── ThinkPad X1 G10 · Waybar ──────────────────────────────
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 4,
+    "margin-top": 6,
+    "margin-left": 12,
+    "margin-right": 12,
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "bluetooth",
+        "network",
+        "battery",
+        "backlight",
+        "cpu",
+        "memory",
+        "temperature",
+        "custom/oled-status",
+        "custom/power"
+    ],
+
+    // ── Left ──────────────────────────────────────────────────
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1":  "󰆍",
+            "2":  "󰈹",
+            "3":  "󰙅",
+            "4":  "󰉋",
+            "5":  "󰎆",
+            "6":  "󰊓",
+            "7":  "󰓓",
+            "8":  "󰏆",
+            "9":  "󰙈",
+            "10": "󰔂",
+            "urgent":  "",
+            "active":  "",
+            "default": ""
+        },
+        "on-click": "activate",
+        "sort-by-number": true,
+        "persistent-workspaces": {
+            "*": [1, 2, 3, 4, 5]
+        }
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 50,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "󰈹 $1",
+            "(.*) - kitty": " $1",
+            "": "󰇄 Desktop"
+        }
+    },
+
+    // ── Center ────────────────────────────────────────────────
+    "clock": {
+        "format": "  {:%H:%M}",
+        "format-alt": "  {:%A, %d %B %Y}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "format": {
+                "months":   "<span color='#cba6f7'><b>{}</b></span>",
+                "days":     "<span color='#cdd6f4'>{}</span>",
+                "weeks":    "<span color='#74c7ec'><b>W{}</b></span>",
+                "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+                "today":    "<span color='#f38ba8'><b>{}</b></span>"
+            }
+        }
+    },
+
+    // ── Right ─────────────────────────────────────────────────
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Muted",
+        "format-icons": {
+            "headphone":  "󰋋",
+            "hands-free": "󰋎",
+            "headset":    "󰋎",
+            "phone":      "󰏲",
+            "portable":   "󰏲",
+            "car":        "󰄋",
+            "default":    ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "on-scroll-up":   "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱  {device_alias}",
+        "format-connected-battery": "󰂱  {device_alias} {device_battery_percentage}%",
+        "format-disabled": "󰂲",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    "network": {
+        "format-wifi":          "󰤨  {essid}",
+        "format-ethernet":      "󰈀  Wired",
+        "format-linked":        "󰈀  {ifname} (No IP)",
+        "format-disconnected":  "󰤭  Disconnected",
+        "format-alt":           "󰤨  {ipaddr}/{cidr}",
+        "tooltip-format":       "{ifname} via {gwaddr}",
+        "tooltip-format-wifi":  "{essid} ({signalStrength}%) ↑{bandwidthUpBits} ↓{bandwidthDownBits}",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "battery": {
+        "states": {
+            "good":     95,
+            "warning":  30,
+            "critical": 15
+        },
+        "format":          "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged":  "󰚥  {capacity}%",
+        "format-alt":      "{icon}  {time}",
+        "format-full":     "󰁹  Full",
+        "format-icons":    ["󰂎","󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"],
+        "tooltip-format":  "{timeTo}\nPower draw: {power}W"
+    },
+
+    "backlight": {
+        "format": "{icon}  {percent}%",
+        "format-icons": ["󰃞","󰃟","󰃠"],
+        "on-scroll-up":   "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "cpu": {
+        "format": "󰘚  {usage}%",
+        "tooltip": true,
+        "interval": 2
+    },
+
+    "memory": {
+        "format": "󰍛  {percentage}%",
+        "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G\nSwap: {swapUsed:0.1f}G / {swapTotal:0.1f}G",
+        "interval": 5
+    },
+
+    "temperature": {
+        "thermal-zone": 0,
+        "hwmon-path-abs": "/sys/class/hwmon",
+        "critical-threshold": 80,
+        "format":          "󰔏  {temperatureC}°C",
+        "format-critical": "󰸁  {temperatureC}°C",
+        "tooltip": true
+    },
+
+    "custom/oled-status": {
+        "exec": "echo '󰩔'",
+        "tooltip": "OLED protection active",
+        "interval": "once",
+        "format": "{}"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "wlogout"
+    }
+}
